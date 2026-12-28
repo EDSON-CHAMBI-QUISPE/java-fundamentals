@@ -15,7 +15,7 @@ public class Main{
         main.excercise1(tc);
         main.excercise2();
 
-        Product excercise3 = new Product("2rSDA","producto 1", 100.5,10);
+        Product excercise3 = new Product("2rSDA","producto 1", 100.5,10,2);
         System.out.println(excercise3.valorTotal());
 
         main.inventaario(tc);

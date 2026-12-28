@@ -1,26 +1,28 @@
 public class Product
 {
-    private String code;
+    private final String code;
     private String name;
     private Double price;
     private int qantity;
+    private int stockMinimo;
 
-    public Product() {
-    }
-
-    public Product(String code, String name, Double price, int qantity) {
+    public Product(String code, String name, Double price, int qantity, int stockMinimo) {
+        if(code == null || name == null)
+            throw new IllegalArgumentException("no datos null");
+        if(code.isBlank() || name.isBlank())
+            throw new IllegalArgumentException("no datos vacios");
         this.code = code;
         this.name = name;
-        this.price = (price>0)?price:0.0;
-        this. qantity = (qantity>0)?qantity:0;
+
+        if(qantity<0 || stockMinimo<0 || price<0 || Double.isInfinite(price) || Double.isNaN(price))
+            throw new IllegalArgumentException("valor fuera de rango");
+        this.price = price;
+        this. qantity = qantity;
+        this.stockMinimo = stockMinimo;
     }
 
     public String getCode() {
         return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
     }
 
     public String getName() {
@@ -28,6 +30,7 @@ public class Product
     }
 
     public void setName(String name) {
+        if(name == null || name.isBlank())throw new IllegalArgumentException("nombre vacio");
         this.name = name;
     }
 
@@ -36,7 +39,7 @@ public class Product
     }
 
     public void setPrice(Double price) {
-        if(price>=0)
+        if(price!= null && price>0 && Double.isFinite(price))
             this.price = price;
     }
 
@@ -44,13 +47,12 @@ public class Product
         return qantity;
     }
 
-    public void setQantity(int qantity) {
-        if(qantity>=0)
-            this.qantity = qantity;
-    }
-
     public Double valorTotal(){
         return price*qantity;
+    }
+
+    public int getStockMinimo() {
+        return stockMinimo;
     }
 
     @Override
@@ -61,5 +63,20 @@ public class Product
                 ", price=" + price +
                 ", qantity=" + qantity +
                 '}';
+    }
+
+    public void agregarExistencias(int cantidad){
+        if(cantidad<=0) throw new IllegalArgumentException("cantidad invalida a agragar");
+        this.qantity += cantidad;
+    }
+
+    public void retirarExistencias(int cantidad){
+        if(cantidad<=0 || cantidad>qantity) throw new IllegalArgumentException("cantidad invalida a retirar");
+        this.qantity -= cantidad;
+        if(stockBajo()) System.out.println("Stock bajo");
+    }
+
+    public boolean stockBajo(){
+        return this.qantity<=stockMinimo;
     }
 }
