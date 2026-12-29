@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main{
 
     public int[] grades = {75, 45, 90, 60, 35, 82, 100, 51};
-    public ArrayList<Product> products= new ArrayList<Product>();
+
 
     public static void main(String []args){
         System.out.println("Day 1 - Software Engineering ");
@@ -18,52 +18,27 @@ public class Main{
         Product excercise3 = new Product("2rSDA","producto 1", 100.5,10,2);
         System.out.println(excercise3.valorTotal());
 
-        main.inventaario(tc);
     }
 
     public void inventaario(Scanner tc){
         System.out.println("=========================");
         System.out.println("INVENTORY SYSTEM");
         System.out.println("=========================");
+        InventoryService inventario = new InventoryService();
         int opcion = -1;
         while(opcion !=0 ) {
             System.out.println(" [1] List products\n [2] Search product by code\n [3] Calculate inventory value\n [0] Exit\nSelect an option:");
             opcion = tc.nextInt();
             switch (opcion){
-                case 1: listarProductos();break;
-                case 2: buscarProducto(tc);break;
-                case 3: valorInventario();break;
+                case 1: inventario.listarProductos();break;
+                case 2: inventario.buscarProducto(tc);break;
+                case 3: inventario.valorInventario();break;
                 case 0: break;
                 default: System.out.println("None");break;
             }
         }
     }
 
-    public void listarProductos(){
-        for (Product product : products){
-            System.out.println(product.toString());
-        }
-    }
-
-    public Product buscarProducto(Scanner tc){
-        System.out.println("Escribe el codigo del producto");
-        String code = tc.nextLine();
-        for(Product product : products){
-            if(product.getCode().equals(code)){
-                return product;
-            }
-        }
-        return null;
-    }
-
-    public void valorInventario(){
-        Double total = 0.0;
-        for(Product product:products){
-            total = product.valorTotal() + total;
-        }
-
-        System.out.println(total);
-    }
     public void excercise2(){
         int pased = 0;
         int max = 0;
@@ -163,5 +138,27 @@ public class Main{
             }
         }
         return t.isEmpty();
+    }
+
+    public boolean isPalindrome(String s) {
+        int i = 0;
+        int j = s.length()-1;
+        while(i<j){
+
+            if(!Character.isLetterOrDigit(s.charAt(i))){
+                i++;
+                continue;
+            }
+            if(!Character.isLetterOrDigit(s.charAt(j))){
+                j--;
+                continue;
+            }
+            if(Character.toLowerCase(s.charAt(i)) != Character.toLowerCase(s.charAt(j))){
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
     }
 }
