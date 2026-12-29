@@ -136,4 +136,32 @@ public class Main{
         }
         return false;
     }
+
+    public void recorrerFiguras(ArrayList<Figura> figuras){
+        for (int i = 0; i<figuras.size();i++){
+            System.out.println(figuras.get(i).toString() + figuras.get(i).calcularArea() + figuras.get(i).calcularPerimetro());
+        }
+    }
+
+    public void recorrerEmpleados(ArrayList<Employee> empleados){
+        double total = 0.0;
+        for(int i = 0; i<empleados.size();i++){
+            System.out.println(empleados.get(i).toString());
+            total += empleados.get(i).calcularSalario();
+        }
+
+        System.out.println(total);
+    }
+
+    public boolean isAnagram(String s, String t) {
+        if(s.length()!=t.length())return false;
+        for(int i = 0; i<s.length();i++){
+            char a = s.charAt(i);
+            for(int j = 0; j<t.length();j++){
+                if(a==t.charAt(j))
+                    t = t.substring(0,j)+t.substring(j+1);
+            }
+        }
+        return t.isEmpty();
+    }
 }
